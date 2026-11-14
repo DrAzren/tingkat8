@@ -38,6 +38,19 @@ html,body{height:100%;margin:0;background:var(--night);color:var(--chalk);overfl
 .dot.goal{background:transparent;box-shadow:inset 0 0 0 1.5px var(--raya)}
 #rule{font-size:12.5px;color:var(--muted);line-height:1.35}
 #rule b{color:var(--chalk);font-weight:800}
+.padcard{max-width:340px;text-align:center}
+.padhelp{font-size:13.5px;color:var(--muted)!important}
+#padDisp{font-family:var(--f-display);font-weight:700;font-size:46px;letter-spacing:.12em;background:#0a1020;border:1px solid var(--line);border-radius:14px;padding:6px 0;margin:4px 0 8px;font-variant-numeric:tabular-nums}
+#padMsg{min-height:22px;font-weight:800;font-size:14px;margin-bottom:8px}
+#padMsg.good{color:#9fe0b5}#padMsg.bad{color:#ffb2ad}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.key{font-family:var(--f-display);font-weight:700;font-size:26px;border:0;border-radius:14px;padding:12px 0;background:var(--chalk);color:var(--ink);box-shadow:0 3px 0 rgba(0,0,0,.4);cursor:pointer}
+.key:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.4)}
+.key.ok{background:var(--kuning)}
+.key:focus-visible{outline:3px solid var(--kuning);outline-offset:2px}
+.shake{animation:shake .35s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+#under{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,rgba(40,120,170,.55),rgba(8,40,70,.85));opacity:0;z-index:5;transition:opacity .25s}
 #check{font-size:13px;line-height:1.35}
 #check summary{cursor:pointer;font-family:var(--f-display);font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px}
 #check summary::-webkit-details-marker{display:none}
@@ -125,17 +138,6 @@ kbd{font-family:var(--f-body);font-weight:800;font-size:12px;background:rgba(243
       <div id="dots" aria-label="Kemajuan tingkat"></div>
     </div>
     <div class="chip" id="rule"><b>Semua sama</b> → tangga depan<br><b>Ada benda pelik</b> → patah balik ke tangga belakang</div>
-    <details class="chip clickable" id="check" open>
-      <summary><span>Objek di koridor</span><span id="checkCount">0/13</span></summary>
-      <h4>Dekat pintu masuk</h4>
-      <ul><li data-i="0">Papan tanda “3 Bestari”</li><li data-i="1">Rak kasut</li><li data-i="2">Bangku kayu</li></ul>
-      <h4>Di tengah koridor</h4>
-      <ul><li data-i="3">Jam dinding</li><li data-i="4">Akuarium</li><li data-i="5">Lukisan kucing</li></ul>
-      <h4>Selepas belok kanan</h4>
-      <ul><li data-i="6">Pasu bunga raya</li><li data-i="7">Penyapu</li><li data-i="8">Beg sekolah</li><li data-i="9">Papan kenyataan</li></ul>
-      <h4>Lain-lain</h4>
-      <ul><li data-i="10">Dua murid berborak</li><li data-i="11">Tingkap dekat lukisan kucing</li><li data-i="12">Pintu Bilik Sains</li></ul>
-    </details>
   </div>
   <div id="tr">
     <button class="btn ghost" id="muteBtn" type="button">Senyap</button>
@@ -166,6 +168,7 @@ kbd{font-family:var(--f-body);font-weight:800;font-size:12px;background:rgba(243
     <div class="rules">
       <span class="pill ok">Semua sama</span><span>Jalan lurus, belok kanan, dan naik <b>tangga depan</b> di hujung.</span>
       <span class="pill odd">Ada satu benda pelik</span><span>Pusing dan patah balik ke <b>tangga belakang</b>.</span>
+      <span class="pill ok">Kod pintu</span><span>Jawab soalan matematik di cermin <b>tandas</b> untuk buka pintu tangga.</span>
     </div>
     <p style="font-size:13.5px;color:var(--muted)">Silap pilih? Kau akan kembali ke Tingkat 0 dan mula semula.</p>
     <div class="grid2">
@@ -181,11 +184,8 @@ kbd{font-family:var(--f-body);font-weight:800;font-size:12px;background:rgba(243
     <h2>Pesanan</h2>
     <p>Ingat rupa koridor ini. Di tingkat atas, kalau semuanya sama, teruskan ke tangga depan. Kalau ada satu benda pelik, patah balik ke tangga belakang.</p>
     <div class="groups">
-      <div><b>Dekat pintu masuk:</b> papan tanda “3 Bestari”, rak kasut, bangku kayu</div>
-      <div><b>Di tengah koridor:</b> jam dinding, akuarium, lukisan kucing</div>
-      <div><b>Selepas belok kanan:</b> pasu bunga raya, penyapu, beg sekolah, papan kenyataan</div>
-      <div><b>Lain-lain:</b> dua murid yang berjalan sambil berborak, tingkap, pintu Bilik Sains</div>
-      <div style="margin-top:4px">Koridor ini lurus dahulu, kemudian belok ke kanan. Tangga depan ada di hujung selepas selekoh.</div>
+      <div>Koridor ini lurus dahulu, kemudian belok ke kanan. Tangga depan ada di hujung selepas selekoh.</div>
+      <div><b>Pintu tangga berkunci.</b> Masuk ke tandas dan lihat soalan matematik di cermin. Jawapannya ialah kod pintu tangga.</div>
     </div>
     <button class="btn big" id="noteBtn" type="button">Faham, jom!</button>
   </div>
@@ -199,6 +199,8 @@ kbd{font-family:var(--f-body);font-weight:800;font-size:12px;background:rgba(243
       <span class="pill odd">Ada benda pelik</span><span>Patah balik, naik <b>tangga belakang</b>.</span>
     </div>
     <p style="font-size:14px">Setiap tingkat sama ada tiada benda pelik langsung, atau ada tepat satu. Menoleh dan berjalan tidak mengunci jawapan. Jawapan dikira hanya bila kau tekan <b>Naik tangga</b>.</p>
+    <p style="font-size:14px">Pintu tangga berkunci. Kodnya ialah jawapan soalan matematik di cermin <b>tandas</b>. Kalau air banjir naik, cepat lari sebelum kau lemas!</p>
+    <p style="font-size:14px">Di Tingkat 8, pilih gelongsor yang soalan matematiknya <b>betul</b>.</p>
     <div class="grid2">
       <div class="box"><h3>Komputer</h3><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / anak panah: berjalan<br><kbd>Shift</kbd>: lari · gerakkan tetikus: pandang<br><kbd>Q</kbd>: pusing 180° · <kbd>E</kbd>: tindakan · <kbd>H</kbd>: bantuan<br><kbd>Esc</kbd>: lepaskan tetikus</div>
       <div class="box"><h3>Telefon</h3>Kiri: berjalan · kanan: pandang<br>Seret ke atas untuk lihat siling</div>
@@ -211,10 +213,27 @@ kbd{font-family:var(--f-body);font-weight:800;font-size:12px;background:rgba(243
   <div class="card">
     <h2>Kau berjaya keluar!</h2>
     <p id="winText">Kau melepasi tujuh tingkat misteri dan menggelongsor ke luar pagar sekolah.</p>
-    <button class="btn big go" id="againBtn" type="button">Main Lagi</button>
+    <div class="row" style="justify-content:center"><button class="btn big go" id="roamBtn" type="button">Jalan-jalan di luar</button><button class="btn big" id="againBtn" type="button">Main Lagi</button></div>
   </div>
 </div>
 
+<div class="overlay" id="pad" hidden>
+  <div class="card padcard" id="padCard">
+    <h2>Kod pintu tangga</h2>
+    <p class="padhelp">Kod ialah jawapan soalan matematik di cermin tandas.</p>
+    <div id="padDisp" aria-live="polite">–</div>
+    <div id="padMsg"></div>
+    <div class="keys">
+      <button class="key" type="button" data-k="1">1</button><button class="key" type="button" data-k="2">2</button><button class="key" type="button" data-k="3">3</button>
+      <button class="key" type="button" data-k="4">4</button><button class="key" type="button" data-k="5">5</button><button class="key" type="button" data-k="6">6</button>
+      <button class="key" type="button" data-k="7">7</button><button class="key" type="button" data-k="8">8</button><button class="key" type="button" data-k="9">9</button>
+      <button class="key" type="button" data-k="del" aria-label="Padam">⌫</button><button class="key" type="button" data-k="0">0</button><button class="key ok" type="button" data-k="ok">OK</button>
+    </div>
+    <button class="btn ghost" id="padCancel" type="button">Batal</button>
+  </div>
+</div>
+
+<div id="under"></div>
 <div id="loading">Menyediakan sekolah…</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -269,7 +288,6 @@ function texMat(t,o){return new THREE.MeshLambertMaterial(Object.assign({map:t},
 
 /* ================= Constants ================= */
 const W=2, H=3.2, EYE=1.45, PR=0.28;
-const OBJ_NAMES=['Papan tanda kelas','Rak kasut','Bangku kayu','Jam dinding','Akuarium','Lukisan kucing','Pasu bunga raya','Penyapu','Beg sekolah','Papan kenyataan','Dua murid','Tingkap','Pintu Bilik Sains'];
 
 /* ================= Painters ================= */
 function paintClassSign(g,w,h,biskut){
@@ -518,7 +536,7 @@ function paintGravel(g,w,h){g.fillStyle='#b99a6a';g.fillRect(0,0,w,h);const r=mu
 
 /* ================= Corridor scene (L-shaped) ================= */
 const corridor=new THREE.Scene();
-let STUD=null, PROPS=[], stairF, stairB, entrance, fans=[], clockHands=null, colliders=[];
+const LIT={pts:[],hemi:null,amb:null,tube:null};let rubbish=null;let WATER=null, MIRROR=null, STUD=null, PROPS=[], stairF, stairB, entrance, fans=[], clockHands=null, colliders=[];
 /* Segment A runs from the back stairs (z=+15) toward -Z; at the end it turns RIGHT into segment B, which runs toward +X to the front stairs (x=18). */
 const WALLS={L:{p:c=>[-W,0,c],r:PI/2},R:{p:c=>[W,0,c],r:-PI/2},N:{p:c=>[c,0,-9],r:PI},S:{p:c=>[c,0,-13],r:0}};
 function wallGroup(side,c){const w=WALLS[side];const g=new THREE.Group();const p=w.p(c);g.position.set(p[0],p[1],p[2]);g.rotation.y=w.r;corridor.add(g);g.updateMatrixWorld(true);return g;}
@@ -542,17 +560,17 @@ function trophy(scale,col){const pts=[[0,0],[0.07,0],[0.07,0.03],[0.025,0.045],[
 function buildCorridor(){
   corridor.background=new THREE.Color(0x06080e);
   corridor.fog=new THREE.Fog(0x06080e,11,34);
-  corridor.add(new THREE.HemisphereLight(0xc4cde6,0x3b3228,0.58));
-  corridor.add(new THREE.AmbientLight(0x3a4152,0.36));
-  [[0,11],[0,4],[0,-3],[0,-10.5],[8,-11],[15,-11]].forEach(p=>{const l=new THREE.PointLight(0xeef2ff,0.82,11.5,1.4);l.position.set(p[0],2.9,p[1]);corridor.add(l);});
+  LIT.hemi=new THREE.HemisphereLight(0xc4cde6,0x3b3228,0.58);corridor.add(LIT.hemi);
+  LIT.amb=new THREE.AmbientLight(0x3a4152,0.36);corridor.add(LIT.amb);
+  [[0,11],[0,4],[0,-3],[0,-10.5],[8,-11],[15,-11]].forEach(p=>{const l=new THREE.PointLight(0xeef2ff,0.82,11.5,1.4);l.position.set(p[0],2.9,p[1]);corridor.add(l);LIT.pts.push(l);});
   /* floors, ceilings, walls */
   const surf=(w,d,cx,cz,y,t,rx,ry,mat)=>{const tt=t.clone();tt.needsUpdate=true;tt.repeat.set(rx,ry);const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshPhongMaterial(Object.assign({map:tt},mat)));m.rotation.x=y>0?PI/2:-PI/2;m.position.set(cx,y,cz);corridor.add(m);};
   surf(4,28,0,1,0,T.floor,4,28,{shininess:40,specular:0x2a2a2a});surf(16,4,10,-11,0,T.floor,16,4,{shininess:40,specular:0x2a2a2a});
   surf(4,28,0,1,H,T.ceil,2,23,{shininess:5});surf(16,4,10,-11,H,T.ceil,8,3.3,{shininess:5});
   const wall=(side,len,c)=>{const t=T.wall.clone();t.needsUpdate=true;t.repeat.set(len/2,1);const m=new THREE.Mesh(new THREE.PlaneGeometry(len,H),new THREE.MeshPhongMaterial({map:t,shininess:8,specular:0x111111}));const w=WALLS[side],p=w.p(c);m.position.set(p[0],H/2,p[2]);m.rotation.y=w.r;corridor.add(m);};
-  wall('L',28,1);wall('R',24,3);wall('S',20,8);wall('N',16,10);
+  wall('L',17.5,6.25);wall('L',9.5,-8.25);wall('R',24,3);wall('S',20,8);wall('N',16,10);
   /* ceiling lights, conduit, fans */
-  const tubeM=new THREE.MeshBasicMaterial({color:0xf2f5ff}),housing=lam(0xbfc3c8),pipeM=lam(0x8d939b);
+  const tubeM=new THREE.MeshBasicMaterial({color:0xf2f5ff}),housing=lam(0xbfc3c8),pipeM=lam(0x8d939b);LIT.tube=tubeM;
   const fixture=(x,z,alongX)=>{const a=box(0.3,0.05,1.3,housing),b=box(0.16,0.04,1.2,tubeM);a.position.set(x,H-0.03,z);b.position.set(x,H-0.06,z);if(alongX){a.rotation.y=b.rotation.y=PI/2;}corridor.add(a,b);};
   [12.5,8,1,-2.5,-7.5,-11].forEach(z=>fixture(0,z,false));[5,8.5,13.5,16.5].forEach(x=>fixture(x,-11,true));
   const pipe=(x0,z0,x1,z1)=>{const len=Math.hypot(x1-x0,z1-z0);const p=cyl(0.025,0.025,len,8,pipeM);p.position.set((x0+x1)/2,H-0.12,(z0+z1)/2);p.rotation.z=PI/2;p.rotation.y=-Math.atan2(z1-z0,x1-x0);corridor.add(p);};
@@ -593,7 +611,41 @@ function buildCorridor(){
   {const g=wallGroup('R',0.1);g.add(at(box(0.13,0.22,0.1,white),0,1.15,0.05));g.add(at(box(0.04,0.03,0.05,lam(0x777777)),0,1.03,0.09));g.add(at(texPlane(0.1,0.06,128,64,(gg,w,h)=>paintSign(gg,w,h,'SANITASI','#1c7ed6','#fff')),0,1.2,0.101));
    g.add(at(texPlane(0.46,0.62,300,400,paintHand),0,1.75,0.02));}
   // second classroom door (static)
-  {const g=mkDoor('L',-3.0);g.add(at(texPlane(1.28,0.4,640,200,(gg,w,h)=>paintSign(gg,w,h,'3 Cemerlang','#2b8a3e','#fff')),0,2.58,0.04));}
+  /* ---------- Toilet (TANDAS) behind the left wall, doorway at z=-3 ---------- */
+  {const lin=plane(1,H-2.1,lam(0xe4dcc2));lin.rotation.y=PI/2;lin.position.set(-2,2.1+(H-2.1)/2,-3);corridor.add(lin);
+   [-2.5,-3.5].forEach(z=>corridor.add(at(box(0.16,2.15,0.07,frameMat),-2,1.075,z)));corridor.add(at(box(0.16,0.07,1.07,frameMat),-2,2.14,-3));
+   const tg=wallGroup('L',-3);tg.add(at(texPlane(1.1,0.34,512,160,(gg,w,h)=>{paintSign(gg,w,h,'','#1c7ed6','#fff');gg.fillStyle='#fff';fitFont(gg,'TANDAS','700',74,FD,260);gg.textAlign='left';gg.textBaseline='middle';gg.fillText('TANDAS',150,h/2+3);[[52,'#fff'],[100,'#ffc9de']].forEach(q=>{gg.fillStyle=q[1];ell(gg,q[0],40,12,12);gg.fill();gg.fillRect(q[0]-12,56,24,50);gg.fillRect(q[0]-10,104,8,34);gg.fillRect(q[0]+2,104,8,34);});}),0,2.55,0.03));
+   const tileT=tex(128,128,(g,w,h)=>{g.fillStyle='#e9f1f6';g.fillRect(0,0,w,h);g.strokeStyle='#b8c7d3';g.lineWidth=2;for(let i=0;i<=128;i+=32){g.beginPath();g.moveTo(i,0);g.lineTo(i,128);g.moveTo(0,i);g.lineTo(128,i);g.stroke();}});
+   const wallTT=tex(128,256,(g,w,h)=>{g.fillStyle='#f1eee4';g.fillRect(0,0,w,h);const th=Math.round(h*1.5/3.2);g.fillStyle='#bfe0ef';g.fillRect(0,h-th,w,th);g.strokeStyle='#8fbcd4';g.lineWidth=2;for(let y=h-th;y<=h;y+=16){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke();}for(let x=0;x<=w;x+=16){g.beginPath();g.moveTo(x,h-th);g.lineTo(x,h);g.stroke();}g.fillStyle='#4a90b8';g.fillRect(0,h-th-4,w,6);});
+   const tw=rep=>{const t=wallTT.clone();t.needsUpdate=true;t.wrapS=THREE.RepeatWrapping;t.repeat.set(rep,1);return new THREE.MeshLambertMaterial({map:t});};
+   const ft=tileT.clone();ft.needsUpdate=true;ft.wrapS=ft.wrapT=THREE.RepeatWrapping;ft.repeat.set(6,6);
+   const fl=plane(3,3,new THREE.MeshPhongMaterial({map:ft,shininess:60}));fl.rotation.x=-PI/2;fl.position.set(-3.5,0.001,-3);corridor.add(fl);
+   const ce=plane(3,3,lam(0xe8e6de));ce.rotation.x=PI/2;ce.position.set(-3.5,H,-3);corridor.add(ce);
+   const bk=plane(3,H,tw(1.5));bk.rotation.y=PI/2;bk.position.set(-5,H/2,-3);corridor.add(bk);
+   const s1=plane(3,H,tw(1.5));s1.rotation.y=PI;s1.position.set(-3.5,H/2,-1.5);corridor.add(s1);
+   const s2=plane(3,H,tw(1.5));s2.position.set(-3.5,H/2,-4.5);corridor.add(s2);
+   [[-2.0,1.0],[-4.0,1.0]].forEach(q=>{const m=plane(q[1],H,tw(0.5));m.rotation.y=-PI/2;m.position.set(-2,H/2,q[0]);corridor.add(m);});
+   const lin2=plane(1,H-2.1,lam(0xf1eee4));lin2.rotation.y=-PI/2;lin2.position.set(-2,2.1+(H-2.1)/2,-3);corridor.add(lin2);
+   const leaf=box(1.0,2.05,0.04,lam(0x7fb3d5));leaf.position.set(-2.5,1.03,-2.56);corridor.add(leaf);corridor.add(at(sph(0.03,metal,8,6),-2.9,1.0,-2.6));
+   // cubicles
+   const part=lam(0x8fc3e0),cdoor=[lam(0xf4a3b8),lam(0x8fd19e)];
+   corridor.add(at(box(0.04,1.9,1.2,part),-4,1.05,-2.1));corridor.add(at(box(0.04,1.9,1.2,part),-3,1.05,-2.1));
+   [[-4.5,0],[-3.5,1]].forEach(q=>{corridor.add(at(box(0.9,1.75,0.04,cdoor[q[1]]),q[0],1.0,-2.7));corridor.add(at(box(0.1,0.03,0.03,metal),q[0]+0.3,1.0,-2.73));corridor.add(at(box(0.08,0.05,0.01,lam(q[1]?0x2b8a3e:0xc92a2a)),q[0]+0.3,1.1,-2.725));});
+   corridor.add(at(box(2.04,0.04,0.04,part),-4,1.95,-2.7));
+   colliders.push({x0:-5,x1:-2.95,z0:-2.78,z1:-1.5});
+   // sinks + mirror with the math question
+   corridor.add(at(box(0.5,0.12,1.3,white),-4.75,0.82,-3.65));[-3.35,-3.95].forEach(z=>{corridor.add(at(box(0.36,0.02,0.4,lam(0xc9cdd2)),-4.72,0.885,z));corridor.add(at(cyl(0.015,0.015,0.14,8,metal),-4.92,0.95,z));const sp=cyl(0.012,0.012,0.12,8,metal);sp.rotation.z=PI/2;sp.position.set(-4.86,1.01,z);corridor.add(sp);});
+   corridor.add(at(cyl(0.07,0.07,0.6,10,white),-4.75,0.38,-3.65));corridor.add(at(cyl(0.035,0.035,0.14,10,lam(0xf783ac)),-4.88,0.95,-3.05));
+   colliders.push({x0:-5,x1:-4.45,z0:-4.35,z1:-2.95});
+   corridor.add(at(box(0.04,0.9,1.4,lam(0x4a4f57)),-4.985,1.6,-3.65));
+   const mc=mkCanvas(600,380),mt=new THREE.CanvasTexture(mc);mt.anisotropy=ANISO;const mm=plane(1.3,0.82,new THREE.MeshBasicMaterial({map:mt}));mm.rotation.y=PI/2;mm.position.set(-4.962,1.6,-3.65);corridor.add(mm);
+   MIRROR={c:mc,t:mt};
+   // dryer, bin, sign, light
+   corridor.add(at(box(0.18,0.26,0.28,white),-4.9,1.35,-4.3));corridor.add(at(box(0.08,0.06,0.14,lam(0x666666)),-4.85,1.2,-4.3));
+   corridor.add(at(cyl(0.14,0.12,0.4,12,lam(0x6c757d)),-2.4,0.2,-4.2));
+   const ks=texPlane(0.7,0.3,320,136,(gg,w,h)=>paintSign(gg,w,h,'JAGA KEBERSIHAN','#2b8a3e','#fff'));ks.position.set(-3.6,2.2,-4.48);corridor.add(ks);
+   corridor.add(at(box(0.25,0.05,1.0,housing),-3.5,H-0.03,-3.2));corridor.add(at(box(0.14,0.04,0.9,tubeM.clone()),-3.5,H-0.06,-3.2));
+   const tl=new THREE.PointLight(0xf4f8ff,0.85,7,1.4);tl.position.set(-3.5,2.8,-3.2);corridor.add(tl);}
   mkSwitch('L',-2.1);
   mkPoster('L',-6.0,1.65,1.0,0.62,512,320,paintSolar,0x222222);
   const ghostWin=mkWindow('R',-5.4,true);
@@ -603,7 +655,16 @@ function buildCorridor(){
    colLocal(g,-0.8,0.8,0,0.45);}
   // recycle bins (R, before the corner)
   {const g=wallGroup('R',-7.6);[['KERTAS','#1c7ed6',-0.5],['PLASTIK','#e8590c',0],['KACA','#7a4b2a',0.5]].forEach(b=>{const t=tex(256,256,(gg,w,h)=>paintBin(gg,w,h,b[0],b[1]));const c=new THREE.Mesh(new THREE.CylinderGeometry(0.21,0.18,0.72,18),texMat(t));c.position.set(b[2],0.36,0.27);c.rotation.y=-PI/2;g.add(c);g.add(at(cyl(0.22,0.22,0.05,18,lam(new THREE.Color(b[1]).multiplyScalar(0.7).getHex())),b[2],0.745,0.27));});
-   const paper=new THREE.Mesh(new THREE.IcosahedronGeometry(0.05,0),lam(0xf1efe8));paper.position.set(0.82,0.05,0.5);g.add(paper);colLocal(g,-0.75,0.75,0,0.5);}
+   colLocal(g,-0.75,0.75,0,0.5);
+   rubbish=new THREE.Group();rubbish.visible=false;g.add(rubbish);const rr2=mulberry32(91);
+   const cols=[0xf1efe8,0xffe066,0xff8787,0x74c0fc,0x8ce99a,0xffa94d];
+   for(let i=0;i<30;i++){const x=-1.3+rr2()*2.7,z=0.42+rr2()*1.0,k=i%6;let m;
+     if(k===0||k===3){m=new THREE.Mesh(new THREE.IcosahedronGeometry(0.045+rr2()*0.03,0),lam(cols[Math.floor(rr2()*2)]));m.position.set(x,0.05,z);}
+     else if(k===1){m=cyl(0.033,0.033,0.12,10,lam(rr2()<.5?0xc92a2a:0x2f9e44));m.rotation.z=PI/2;m.rotation.y=rr2()*PI;m.position.set(x,0.033,z);}
+     else if(k===2){m=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.035,0.22,10),new THREE.MeshPhongMaterial({color:0x9fd3f0,transparent:true,opacity:0.7,shininess:80}));m.rotation.z=PI/2;m.rotation.y=rr2()*PI;m.position.set(x,0.035,z);}
+     else if(k===4){m=box(0.13,0.006,0.09,lam(cols[2+Math.floor(rr2()*4)]));m.rotation.y=rr2()*PI;m.position.set(x,0.004,z);}
+     else{m=box(0.07,0.11,0.045,lam(rr2()<.5?0x4dabf7:0xfab005));m.rotation.set(PI/2,rr2()*PI,0);m.position.set(x,0.025,z);}
+     rubbish.add(m);}}
   // sink with mirror (corner, L wall)
   {const g=wallGroup('L',-11.4);g.add(at(box(0.62,0.16,0.46,white),0,0.84,0.23));g.add(at(box(0.5,0.06,0.36,lam(0xc9cdd2)),0,0.9,0.24));g.add(at(cyl(0.07,0.09,0.76,10,white),0,0.38,0.2));
    g.add(at(cyl(0.015,0.015,0.16,8,metal),0,1.0,0.06));const sp=cyl(0.012,0.012,0.12,8,metal);sp.rotation.x=PI/2;sp.position.set(0,1.07,0.12);g.add(sp);g.add(at(box(0.06,0.03,0.03,lam(0x1c7ed6)),0,1.11,0.06));
@@ -756,6 +817,20 @@ function buildCorridor(){
   PROPS.push({anchor:sciDoor.anchor,set(on){sciDoor.hinge.rotation.y=0;sciDoor.inside.visible=on;sciDoor.trig=false;},update(t,on){if(!on)return;
     if(!sciDoor.trig&&G.mode==='walk'&&G.scene===corridor&&Math.hypot(G.px-sciDoor.anchor[0],G.pz-sciDoor.anchor[1])<2.4){sciDoor.trig=true;sciDoor.t0=t;const dx=sciDoor.anchor[0]-G.px,dz=sciDoor.anchor[1]-G.pz;AU.creak(clamp((dx*Math.cos(G.yaw)-dz*Math.sin(G.yaw))/Math.max(1,Math.hypot(dx,dz)),-1,1)*0.8);}
     if(sciDoor.trig){const f=clamp((t-sciDoor.t0)/1.7,0,1);const e=1-Math.pow(1-f,3);sciDoor.hinge.rotation.y=-1.45*e-0.06*Math.sin(f*PI*3)*(1-f);}}});
+  /* water for the flood anomaly (one surface per walkable area) */
+  {const wt=tex(128,128,(g,w,h)=>{g.fillStyle='#2a78a8';g.fillRect(0,0,w,h);g.strokeStyle='rgba(200,235,255,.35)';g.lineWidth=2;for(let y=8;y<h;y+=16){g.beginPath();for(let x=0;x<=w;x+=8)g.lineTo(x,y+3*Math.sin(x*0.15+y));g.stroke();}},[2,2]);
+   const wm=new THREE.MeshPhongMaterial({map:wt,color:0x7fc2e8,transparent:true,opacity:0.62,shininess:90,specular:0x88aacc,side:THREE.DoubleSide,depthWrite:false});
+   WATER=new THREE.Group();[[4,28,0,1],[16,4,10,-11],[3,3,-3.5,-3],[1,1,-2,-3]].forEach(q=>{const m=plane(q[0],q[1],wm);m.rotation.x=-PI/2;m.position.set(q[2],0,q[3]);m.renderOrder=6;WATER.add(m);});WATER.visible=false;WATER.userData.tex=wt;corridor.add(WATER);}
+  /* 17. flood */
+  PROPS.push({anchor:null,set(on){G.flood={on,started:false,h:0,drownT:0};WATER.visible=false;AU.flood(false);},update(t,on){if(!on||!WATER.visible)return;WATER.position.y=G.flood.h;WATER.userData.tex.offset.set(t*0.03,t*0.05);}});
+  /* 18. lights go out half-way down the corridor */
+  const setLights=f=>{LIT.pts.forEach(l=>l.intensity=0.82*f);LIT.hemi.intensity=0.58*Math.max(f,0.32);LIT.amb.intensity=0.36*Math.max(f,0.38);LIT.tube.color.setRGB(0.95*Math.max(f,0.18),0.96*Math.max(f,0.18),Math.max(f,0.2));};
+  const lightsOff={trig:false,t0:0};
+  PROPS.push({anchor:null,set(on){lightsOff.trig=false;setLights(1);},update(t,on){if(!on)return;
+    if(!lightsOff.trig&&G.mode==='walk'&&G.scene===corridor&&(G.pz<1.5||G.px>2)){lightsOff.trig=true;lightsOff.t0=t;AU.lightsOff();}
+    if(lightsOff.trig){const e=t-lightsOff.t0;const f=e<1.3?((Math.floor(e*13)%3===0)?0.15:0.85):0.1;setLights(f);}}});
+  /* 19. rubbish around the bins */
+  PROPS.push({anchor:null,set(on){rubbish.visible=on;}});
   STUD=buildStudents();
   /* Stairwells: back at z=+15 (behind the start), front at x=+18 (end of segment B) */
   stairF=buildStair(-PI/2,3,-11);stairB=buildStair(PI,0,0);
@@ -858,15 +933,24 @@ function buildStair(rot,tx,tz){
   const sign=plane(1.75,0.61,new THREE.MeshBasicMaterial({map:st}));sign.rotation.y=PI;sign.position.set(-1.05,4.45,-15.03);g.add(sign);
   g.add(at(box(1.85,0.71,0.02,lam(0xd9d2bb)),-1.05,4.45,-15.01));
   const setLabel=(n)=>{paintStairSign(sc.getContext('2d'),640,224,n);st.needsUpdate=true;};setLabel(null);
+  const dm=lam(0x5d7183),dleaf=new THREE.Group();dleaf.position.set(1.0,0,-14.94);g.add(dleaf);
+  dleaf.add(at(box(1.92,2.5,0.06,dm),0,1.25,0));dleaf.add(at(plane(0.5,0.6,new THREE.MeshBasicMaterial({map:T.glass})),0,1.75,0.031));
+  dleaf.add(at(box(0.04,0.4,0.04,lam(0xc9ced6)),-0.78,1.15,0.05));
+  dleaf.add(at(texPlane(0.9,0.24,384,104,(gg,w,h)=>paintSign(gg,w,h,'TANGGA','#f3c24f','#152039')),0,2.15,0.031));
+  g.add(at(box(4.0,0.08,0.1,lam(0x3d4450)),0,2.55,-14.92));
+  const tr=plane(1.95,H-2.5,cream);tr.position.set(1.02,2.5+(H-2.5)/2,-14.99);g.add(tr);
+  const kp=texPlane(0.16,0.24,128,192,(gg,w,h)=>{gg.fillStyle='#2b2f3a';rr(gg,2,2,w-4,h-4,10);gg.fill();gg.fillStyle='#7bd88f';gg.fillRect(14,14,w-28,30);gg.fillStyle='#d8dee9';for(let r=0;r<4;r++)for(let c=0;c<3;c++){rr(gg,16+c*34,58+r*32,26,24,5);gg.fill();}});
+  kp.rotation.y=-PI/2;kp.position.set(1.985,1.35,-14.6);g.add(kp);g.add(at(box(0.02,0.28,0.2,lam(0x1a1d22)),1.995,1.35,-14.6));
+  const door={leaf:dleaf,set(f){dleaf.position.x=lerp(1.0,-0.95,f);}};
   corridor.add(g);
-  return {g,setLabel,sign,rot,tx,tz};
+  return {g,setLabel,sign,rot,tx,tz,door};
 }
 function s2w(st,x,z){const c=Math.cos(st.rot),s=Math.sin(st.rot);return [x*c+z*s+st.tx,-x*s+z*c+st.tz];}
 function w2s(st,x,z){x-=st.tx;z-=st.tz;const c=Math.cos(-st.rot),s=Math.sin(-st.rot);return [x*c+z*s,-x*s+z*c];}
 
 /* ================= Roof / slide scene ================= */
 const roof=new THREE.Scene();
-let slideCurve=null, tubeLight=null;
+let SLIDES=[], tubeLight=null, OUTCOLS=[];
 function buildRoof(){
   roof.fog=new THREE.Fog(0x141a35,70,300);
   const sky=tex(16,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#04071a');gr.addColorStop(0.35,'#101a44');gr.addColorStop(0.5,'#3b3768');gr.addColorStop(0.53,'#1c2240');gr.addColorStop(1,'#0c1020');g.fillStyle=gr;g.fillRect(0,0,w,h);});
@@ -886,32 +970,51 @@ function buildRoof(){
   roof.add(at(box(14.4,0.4,10.4,new THREE.MeshLambertMaterial({map:slabT})),0,-0.2,0));
   const para=lam(0xd6cdb2),capM=lam(0x4e7c62);
   const wallP=(w,d,x,z)=>{roof.add(at(box(w,0.9,d,para),x,0.45,z));roof.add(at(box(w+0.04,0.06,d+0.04,capM),x,0.92,z));};
-  wallP(14.4,0.2,0,5.1);wallP(14.4,0.2,0,-5.1);wallP(0.2,10.4,-7.1,0);wallP(0.2,1.4,7.1,-4.4);wallP(0.2,6.7,7.1,1.75);
+  wallP(14.4,0.2,0,5.1);wallP(14.4,0.2,0,-5.1);wallP(0.2,10.4,-7.1,0);wallP(0.2,0.5,7.1,-4.95);wallP(0.2,0.5,7.1,4.95);
   // stair hut
   roof.add(at(box(2.6,2.8,3.0,lam(0xd6cdb2)),-5.4,1.4,2.6));roof.add(at(box(2.8,0.12,3.2,capM),-5.4,2.86,2.6));
   const dm=new THREE.MeshBasicMaterial({color:0xf3e2b0});const dr=plane(1.0,2.1,dm);dr.rotation.y=PI/2;dr.position.set(-4.09,1.05,2.6);roof.add(dr);
   const hl=new THREE.PointLight(0xffe2a8,0.6,7,1.5);hl.position.set(-3.6,1.6,2.6);roof.add(hl);
-  // slide deck + arch
-  roof.add(at(box(2.0,0.4,2.0,lam(0x9aa3ad)),5.95,0.2,-2.6));roof.add(at(box(0.35,0.2,1.4,lam(0x9aa3ad)),4.8,0.1,-2.6));
-  const red=lam(0xc0392b);[-3.75,-1.45].forEach(z=>roof.add(at(box(0.12,2.7,0.12,red),5.2,1.35,z)));
-  roof.add(at(box(0.1,0.56,2.5,red),5.2,2.85,-2.6));
-  const signT=tex(512,112,(g,w,h)=>{g.fillStyle='#fff3d6';rr(g,4,4,w-8,h-8,14);g.fill();g.fillStyle='#c0392b';fitFont(g,'GELONGSOR KELUAR','700',56,FD,w-40);g.textAlign='center';g.textBaseline='middle';g.fillText('GELONGSOR KELUAR',w/2,h/2+3);});
-  const sp=plane(2.3,0.5,new THREE.MeshBasicMaterial({map:signT}));sp.rotation.y=-PI/2;sp.position.set(5.14,2.85,-2.6);roof.add(sp);
-  // slide curve
-  const pts=[new THREE.Vector3(5.6,1.3,-2.6),new THREE.Vector3(7.0,1.05,-2.6),new THREE.Vector3(8.6,0.72,-2.6)];
-  const cx=10.6,rad=2.6,y0=0.4,y1=-19.5,N=96;
-  for(let k=0;k<=N;k++){const a=1.5*PI+k/N*6*PI;pts.push(new THREE.Vector3(cx+rad*Math.cos(a),y0+(y1-y0)*k/N,rad*Math.sin(a)));}
-  [[13.2,-20.3],[15.8,-21.1],[18,-21.7],[20.5,-23.0],[23,-24.1],[25.5,-24.65],[27.6,-24.75]].forEach(p=>pts.push(new THREE.Vector3(p[0],p[1],-2.6)));
-  slideCurve=new THREE.CatmullRomCurve3(pts,false,'centripetal');
+  // slide deck, three arches with equations, banner
+  const steel=lam(0x9aa3ad),red=lam(0xc0392b);
+  roof.add(at(box(2.0,0.4,8.8,lam(0x9aa3ad)),5.95,0.2,0));roof.add(at(box(0.35,0.2,8.4,lam(0x9aa3ad)),4.8,0.1,0));
+  const DEF=[{zm:-3.4,zc:-7.2,app:[[7.4,1.0,-3.6],[8.8,0.75,-5.6]]},{zm:0,zc:0,app:[[7.4,1.0,-0.4],[8.9,0.72,-1.8]]},{zm:3.4,zc:7.2,app:[[7.4,1.0,3.6],[8.9,0.72,4.2]]}];
   const tubeT=tex(128,128,(g,w,h)=>{g.fillStyle='#e8812c';g.fillRect(0,0,w,h);g.fillStyle='#f39c3d';g.fillRect(0,0,w,10);g.clearRect(16,22,96,84);},[64,3]);
   const tm=new THREE.MeshLambertMaterial({map:tubeT,alphaTest:0.5,side:THREE.DoubleSide,emissive:0x2a1204});
-  roof.add(new THREE.Mesh(new THREE.TubeGeometry(slideCurve,900,0.85,16,false),tm));
-  const ring=new THREE.Mesh(new THREE.TorusGeometry(0.87,0.07,8,28),lam(0xf3c24f));ring.rotation.y=PI/2;ring.position.set(5.6,1.3,-2.6);roof.add(ring);
-  const ring2=ring.clone();ring2.position.set(27.6,-24.75,-2.6);roof.add(ring2);
-  const steel=lam(0x9aa3ad);
-  roof.add(at(cyl(0.28,0.28,26.4,12,steel),cx,-12.6,0));
-  for(let k=8;k<N;k+=8){const a=1.5*PI+k/N*6*PI,y=y0+(y1-y0)*k/N-0.7;const arm=box(rad-0.2,0.1,0.1,steel);arm.position.set(cx+Math.cos(a)*rad/2,y,Math.sin(a)*rad/2);arm.rotation.y=-a;roof.add(arm);}
-  [[14,-20.6],[17,-21.4],[21,-23.2],[24.3,-24.4]].forEach(p=>{const top=p[1]-0.8,hgt=top+25.6;if(hgt>0.1)roof.add(at(box(0.16,hgt,0.16,steel),p[0],-25.6+hgt/2,-2.6));});
+  const cx=10.6,rad=2.6,y0=0.4,y1=-19.5,N=96;
+  DEF.forEach((d,i)=>{
+    [d.zm-1.15,d.zm+1.15].forEach(z=>roof.add(at(box(0.12,2.7,0.12,red),5.2,1.35,z)));
+    roof.add(at(box(0.1,0.6,2.4,red),5.2,2.85,d.zm));
+    const ec=mkCanvas(512,128),et=new THREE.CanvasTexture(ec);et.anisotropy=ANISO;const sp=plane(2.25,0.56,new THREE.MeshBasicMaterial({map:et}));sp.rotation.y=-PI/2;sp.position.set(5.14,2.85,d.zm);roof.add(sp);
+    const pts=[new THREE.Vector3(5.6,1.3,d.zm),...d.app.map(a=>new THREE.Vector3(a[0],a[1],a[2]))];
+    for(let k=0;k<=N;k++){const a=1.5*PI+k/N*6*PI;pts.push(new THREE.Vector3(cx+rad*Math.cos(a),y0+(y1-y0)*k/N,d.zc+rad*Math.sin(a)));}
+    const zs=d.zc-rad;[[13.2,-20.3],[15.8,-21.1],[18,-21.7],[20.5,-23.0],[23,-24.1],[25.5,-24.65],[27.6,-24.75]].forEach(p=>pts.push(new THREE.Vector3(p[0],p[1],zs)));
+    const curve=new THREE.CatmullRomCurve3(pts,false,'centripetal');
+    roof.add(new THREE.Mesh(new THREE.TubeGeometry(curve,900,0.85,16,false),tm));
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(0.87,0.07,8,28),lam(0xf3c24f));ring.rotation.y=PI/2;ring.position.set(5.6,1.3,d.zm);roof.add(ring);
+    const ring2=ring.clone();ring2.position.set(27.6,-24.75,zs);roof.add(ring2);
+    roof.add(at(cyl(0.28,0.28,26.4,12,steel),cx,-12.6,d.zc));
+    for(let k=8;k<N;k+=8){const a=1.5*PI+k/N*6*PI,y=y0+(y1-y0)*k/N-0.7;const arm=box(rad-0.2,0.1,0.1,steel);arm.position.set(cx+Math.cos(a)*rad/2,y,d.zc+Math.sin(a)*rad/2);arm.rotation.y=-a;roof.add(arm);}
+    [[14,-20.6],[17,-21.4]].forEach(p=>{const top=p[1]-0.8,hgt=top+25.6;roof.add(at(box(0.16,hgt,0.16,steel),p[0],-25.6+hgt/2,zs));});
+    OUTCOLS.push({x0:cx-0.4,x1:cx+0.4,z0:d.zc-0.4,z1:d.zc+0.4},{x0:23.6,x1:28.1,z0:zs-0.95,z1:zs+0.95});
+    SLIDES.push({zm:d.zm,zs,curve,ok:false,eqText:'',setEq(text){this.eqText=text;const g=ec.getContext('2d');g.clearRect(0,0,512,128);g.fillStyle='#fff3d6';rr(g,4,4,504,120,16);g.fill();g.strokeStyle='#c0392b';g.lineWidth=6;g.stroke();g.fillStyle='#152039';fitFont(g,text,'700',78,FD,470);g.textAlign='center';g.textBaseline='middle';g.fillText(text,256,68);et.needsUpdate=true;}});
+  });
+  [-4.6,4.6].forEach(z=>roof.add(at(box(0.12,4.0,0.12,red),5.2,2.0,z)));
+  roof.add(at(texPlane(9.0,0.62,1024,72,(g,w,h)=>paintSign(g,w,h,'PILIH GELONGSOR YANG JAWAPANNYA BETUL!','#1f5a3c','#fff'),true),5.14,3.65,0).rotateY(-PI/2));
+  // tunnel that hides where every slide ends (outside the fence)
+  {const tT=tex(128,128,(g,w,h)=>{g.fillStyle='#5a4a42';g.fillRect(0,0,w,h);g.strokeStyle='rgba(30,20,15,.6)';g.lineWidth=3;for(let y=0;y<h;y+=16){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke();for(let x=(y/16)%2?0:16;x<w;x+=32){g.beginPath();g.moveTo(x,y);g.lineTo(x,y+16);g.stroke();}}},[6,2]);
+   roof.add(at(box(2.6,3.8,18.0,new THREE.MeshLambertMaterial({map:tT})),22.3,-25.6+1.9,-2.5));
+   roof.add(at(texPlane(5,0.8,640,104,(g,w,h)=>paintSign(g,w,h,'TEROWONG GELONGSOR','#3d4450','#f3c24f')),20.98,-21.0,-2.5).rotateY(-PI/2));
+   roof.add(at(texPlane(5,0.8,640,104,(g,w,h)=>paintSign(g,w,h,'TEROWONG GELONGSOR','#3d4450','#f3c24f')),23.62,-21.0,-2.5).rotateY(PI/2));
+   OUTCOLS.push({x0:21.0,x1:23.6,z0:-11.5,z1:6.5});}
+  // building front door (+Z face) for re-entering the school
+  {const yb=-25.6;const fr=lam(0x3d4450);roof.add(at(box(2.3,2.7,0.12,fr),0,yb+1.35,5.05));
+   const warm=new THREE.MeshBasicMaterial({color:0xf3d9a0});[-0.52,0.52].forEach(x=>{roof.add(at(plane(0.98,2.45,warm),x,yb+1.25,5.115));roof.add(at(box(0.04,0.4,0.05,lam(0xc9ced6)),x>0?0.08:-0.08,yb+1.2,5.14));});
+   roof.add(at(texPlane(2.4,0.42,512,90,(g,w,h)=>paintSign(g,w,h,'PINTU UTAMA','#1f5a3c','#fff'),true),0,yb+3.0,5.12));
+   roof.add(at(box(3.2,0.15,1.2,lam(0x8c887f)),0,yb+0.075,5.6));roof.add(at(box(3.4,0.12,1.6,lam(0x4e7c62)),0,yb+3.45,5.8));[-1.5,1.5].forEach(x=>roof.add(at(cyl(0.07,0.07,3.4,8,lam(0xd6cdb2)),x,yb+1.7,6.5)));
+   const dl2=new THREE.PointLight(0xffd59a,0.9,12,1.3);dl2.position.set(0,yb+2.6,6.8);roof.add(dl2);
+   OUTCOLS.push({x0:-1.6,x1:-1.4,z0:6.4,z1:6.6},{x0:1.4,x1:1.6,z0:6.4,z1:6.6});}
+  // ground
   // ground
   const grassT=tex(128,128,(g,w,h)=>{g.fillStyle='#3d6a34';g.fillRect(0,0,w,h);const r=mulberry32(41);for(let i=0;i<900;i++){g.fillStyle=r()<.5?'rgba(20,50,15,.5)':'rgba(120,170,90,.35)';g.fillRect(r()*w,r()*h,1,3+r()*4);}},[160,160]);
   const gr=plane(640,640,new THREE.MeshLambertMaterial({map:grassT}));gr.rotation.x=-PI/2;gr.position.y=-25.6;roof.add(gr);
@@ -923,12 +1026,14 @@ function buildRoof(){
   const fenceLine=(x0,z0,x1,z1)=>{const len=Math.hypot(x1-x0,z1-z0);const m=new THREE.Mesh(new THREE.PlaneGeometry(len,2.1),fm.clone());m.material.map=fenceT.clone();m.material.map.needsUpdate=true;m.material.map.repeat.set(len/2,1.05);m.position.set((x0+x1)/2,-25.6+1.08,(z0+z1)/2);m.rotation.y=-Math.atan2(z1-z0,x1-x0);roof.add(m);
     const steps=Math.round(len/2.5);for(let i=0;i<=steps;i++){const t=i/steps;roof.add(at(box(0.08,2.25,0.08,steel),lerp(x0,x1,t),-25.6+1.12,lerp(z0,z1,t)));}
     [0.15,2.2].forEach(y=>{const b=box(len,0.06,0.06,steel);b.position.set((x0+x1)/2,-25.6+y,(z0+z1)/2);b.rotation.y=-Math.atan2(z1-z0,x1-x0);roof.add(b);});};
-  fenceLine(18,-30,18,30);fenceLine(-30,30,18,30);fenceLine(-30,-30,18,-30);
+  fenceLine(18,-30,18,13);fenceLine(18,17,18,30);fenceLine(-30,30,18,30);fenceLine(-30,-30,18,-30);
+  [13,17].forEach(z=>roof.add(at(box(0.25,2.8,0.25,lam(0x3d4450)),18,-25.6+1.4,z)));roof.add(at(texPlane(4.3,0.5,640,74,(g,w,h)=>paintSign(g,w,h,'PINTU PAGAR SEKOLAH','#1f5a3c','#fff'),true),18.15,-25.6+2.55,15).rotateY(PI/2));
+  const gl2=new THREE.PointLight(0xffd59a,0.7,14,1.3);gl2.position.set(19,-22.8,15);roof.add(gl2);
   // outside: trees and lamps
   const r=mulberry32(51);const trunk=lam(0x5a3d26),leafM=lam(0x24502c),leafM2=lam(0x2e6236);
-  for(let i=0;i<26;i++){const x=21+r()*60,z=-50+r()*100;if(Math.abs(z+2.6)<6&&x<40)continue;const t=new THREE.Group();t.add(at(cyl(0.18,0.25,2.4,8,trunk),0,1.2,0));t.add(at(sph(1.6,i%2?leafM:leafM2,10,8),0,3.2,0));t.add(at(sph(1.2,leafM,10,8),0.7,3.9,0.3));t.position.set(x,-25.6,z);t.scale.setScalar(0.8+r()*0.6);roof.add(t);}
+  for(let i=0;i<34;i++){const x=21+r()*60,z=-50+r()*100;if((z>-13&&z<8&&x<34)||(Math.abs(z-15)<4&&x<26))continue;OUTCOLS.push({x0:x-0.35,x1:x+0.35,z0:z-0.35,z1:z+0.35});const t=new THREE.Group();t.add(at(cyl(0.18,0.25,2.4,8,trunk),0,1.2,0));t.add(at(sph(1.6,i%2?leafM:leafM2,10,8),0,3.2,0));t.add(at(sph(1.2,leafM,10,8),0.7,3.9,0.3));t.position.set(x,-25.6,z);t.scale.setScalar(0.8+r()*0.6);roof.add(t);}
   const lampM=new THREE.MeshBasicMaterial({color:0xffd58a});
-  [[31,-14],[31,6],[31,24]].forEach(p=>{roof.add(at(box(0.12,5,0.12,lam(0x3d4450)),p[0],-25.6+2.5,p[1]));roof.add(at(sph(0.28,lampM,10,8),p[0]-0.4,-25.6+5,p[1]));});
+  [[31,-14],[31,8],[31,24],[8,14]].forEach(p=>{OUTCOLS.push({x0:p[0]-0.15,x1:p[0]+0.15,z0:p[1]-0.15,z1:p[1]+0.15});roof.add(at(box(0.12,5,0.12,lam(0x3d4450)),p[0],-25.6+2.5,p[1]));roof.add(at(sph(0.28,lampM,10,8),p[0]-0.4,-25.6+5,p[1]));});
   const ll=new THREE.PointLight(0xffd59a,1.0,30,1.2);ll.position.set(30,-20.6,-4);roof.add(ll);
   tubeLight=new THREE.PointLight(0xffc98a,0,6,1.5);roof.add(tubeLight);
 }
@@ -942,7 +1047,8 @@ AU.init=function(){
   this.master=ctx.createGain();this.master.gain.value=this.muted?0:this.level();this.master.connect(ctx.destination);
   const lim=ctx.createDynamicsCompressor();lim.threshold.value=-4;lim.knee.value=2;lim.ratio.value=20;lim.attack.value=0.002;lim.release.value=0.15;lim.connect(this.master);
   const makeup=ctx.createGain();makeup.gain.value=5;makeup.connect(lim);
-  const comp=ctx.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=3;comp.connect(makeup);this.out=comp;
+  this.mf=ctx.createBiquadFilter();this.mf.type='lowpass';this.mf.frequency.value=20000;this.mf.connect(makeup);
+  const comp=ctx.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=3;comp.connect(this.mf);this.out=comp;
   this.music=ctx.createGain();this.music.gain.value=0.9;this.music.connect(this.out);
   this.amb=ctx.createGain();this.amb.gain.value=1;this.amb.connect(this.out);
   this.sfx=ctx.createGain();this.sfx.gain.value=1;this.sfx.connect(this.out);
@@ -1027,18 +1133,42 @@ AU.creak=function(pan){const c=this.ctx;if(!c)return;const t=c.currentTime,dur=1
   o.connect(am);am.connect(bp);bp.connect(g);let out=g;if(c.createStereoPanner){const p=c.createStereoPanner();p.pan.value=pan;g.connect(p);out=p;}out.connect(this.sfx);out.connect(this.revIn);o.start(t);lfo.start(t);o.stop(t+dur);lfo.stop(t+dur);
   const th=c.createOscillator();th.frequency.setValueAtTime(90,t+dur-0.08);th.frequency.exponentialRampToValueAtTime(45,t+dur+0.12);const tg=c.createGain();tg.gain.setValueAtTime(0.0001,t+dur-0.08);tg.gain.exponentialRampToValueAtTime(0.35,t+dur-0.07);tg.gain.exponentialRampToValueAtTime(0.0001,t+dur+0.25);th.connect(tg);tg.connect(this.sfx);tg.connect(this.revIn);th.start(t+dur-0.08);th.stop(t+dur+0.3);};
 AU.gust=function(){const c=this.ctx;if(!c)return;const t=c.currentTime;const s=c.createBufferSource();s.buffer=this.noise;s.loop=true;const f=c.createBiquadFilter();f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(280,t);f.frequency.linearRampToValueAtTime(650,t+1.4);f.frequency.linearRampToValueAtTime(300,t+3.2);const g=c.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.07,t+1.3);g.gain.exponentialRampToValueAtTime(0.0001,t+3.3);s.connect(f);f.connect(g);g.connect(this.amb);s.start(t);s.stop(t+3.4);};
+AU.tone=function(f,t,d,v,type){const c=this.ctx;const o=c.createOscillator();o.type=type||'sine';o.frequency.value=f;const g=c.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(this.sfx);o.start(t);o.stop(t+d+0.02);};
+AU.beep=function(){if(!this.ctx)return;this.tone(1250,this.ctx.currentTime,0.07,0.08,'square');};
+AU.good=function(){if(!this.ctx)return;const t=this.ctx.currentTime;[784,988,1319].forEach((f,i)=>this.tone(f,t+i*0.09,0.25,0.12));};
+AU.bad=function(){if(!this.ctx)return;const t=this.ctx.currentTime;this.tone(180,t,0.35,0.16,'sawtooth');this.tone(140,t+0.12,0.3,0.12,'sawtooth');};
+AU.doorSlide=function(){const c=this.ctx;if(!c)return;const t=c.currentTime;const s=c.createBufferSource();s.buffer=this.noise;const f=c.createBiquadFilter();f.type='bandpass';f.frequency.setValueAtTime(400,t);f.frequency.linearRampToValueAtTime(900,t+0.6);f.Q.value=2;const g=c.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.25,t+0.08);g.gain.exponentialRampToValueAtTime(0.0001,t+0.7);s.connect(f);f.connect(g);g.connect(this.sfx);g.connect(this.revIn);s.start(t,0.2,0.75);this.tone(90,t+0.62,0.25,0.25);};
+AU.lightsOff=function(){const c=this.ctx;if(!c)return;const t=c.currentTime;for(let i=0;i<5;i++){this.tone(120,t+i*0.26,0.12,0.08,'sawtooth');}this.tone(2400,t+1.3,0.04,0.2,'square');this.tone(60,t+1.32,0.3,0.25);};
+AU.flood=function(on){const c=this.ctx;if(!c)return;const t=c.currentTime;
+  if(on&&!this.fl){const s=c.createBufferSource();s.buffer=this.noise;s.loop=true;const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=700;const g=c.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.35,t+1.5);s.connect(f);f.connect(g);g.connect(this.sfx);s.start(t);
+    const bub=setInterval(()=>{if(!this.ctx)return;const tt=this.ctx.currentTime;const o=this.ctx.createOscillator();o.frequency.setValueAtTime(300+Math.random()*500,tt);o.frequency.exponentialRampToValueAtTime(900+Math.random()*600,tt+0.06);const gg=this.ctx.createGain();gg.gain.setValueAtTime(0.0001,tt);gg.gain.exponentialRampToValueAtTime(0.06,tt+0.01);gg.gain.exponentialRampToValueAtTime(0.0001,tt+0.08);o.connect(gg);gg.connect(this.sfx);o.start(tt);o.stop(tt+0.1);},260);
+    this.fl={s,g,bub};}
+  else if(!on&&this.fl){const fl=this.fl;this.fl=null;clearInterval(fl.bub);fl.g.gain.setTargetAtTime(0.0001,t,0.2);fl.s.stop(t+1);}};
+AU.splash=function(v,pan){const c=this.ctx;if(!c)return;const t=c.currentTime;const s=c.createBufferSource();s.buffer=this.noise;const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=600+Math.random()*300;f.Q.value=0.8;const g=c.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.35*v,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+0.3);let o=g;if(c.createStereoPanner){const p=c.createStereoPanner();p.pan.value=pan;g.connect(p);o=p;}s.connect(f);f.connect(g);o.connect(this.sfx);s.start(t,Math.random()*1.5,0.32);};
+AU.muffle=function(on){if(!this.ctx||this.muffled===on)return;this.muffled=on;this.mf.frequency.setTargetAtTime(on?500:20000,this.ctx.currentTime,0.1);};
 AU.cue=function(good){const ctx=this.ctx;if(!ctx)return;const t=ctx.currentTime+0.05;const notes=good?[0,7]:[0,-3,-7];notes.forEach((s,i)=>this.piano((good?392:220)*Math.pow(2,s/12),t+i*0.32,0.1));};
 AU.click=function(){const ctx=this.ctx;if(!ctx)return;const t=ctx.currentTime;const o=ctx.createOscillator();o.frequency.value=880;const g=ctx.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.05,t+0.005);g.gain.exponentialRampToValueAtTime(0.0001,t+0.08);o.connect(g);g.connect(this.sfx);o.start(t);o.stop(t+0.1);};
 AU.slideStart=function(){const ctx=this.ctx;if(!ctx)return;const t=ctx.currentTime;this.musicOn=false;this.music.gain.setTargetAtTime(0,t,1.3);this.amb.gain.setTargetAtTime(0,t,0.6);this.windG.gain.setTargetAtTime(0.5,t,0.8);};
 AU.wind=function(level,freq){if(!this.ctx)return;const t=this.ctx.currentTime;this.windG.gain.setTargetAtTime(level,t,0.15);this.windF.frequency.setTargetAtTime(freq,t,0.15);};
 AU.land=function(){const ctx=this.ctx;if(!ctx)return;const t=ctx.currentTime;this.windG.gain.setTargetAtTime(0.12,t,1.2);this.windF.frequency.setTargetAtTime(380,t,1.2);[0,4,7,12,16].forEach((s,i)=>this.piano(261.63*Math.pow(2,s/12),t+0.6+i*0.22,0.11));
   if(!this.crick){this.crick=setInterval(()=>{if(!this.ctx)return;const tt=this.ctx.currentTime;for(let k=0;k<3;k++){const o=this.ctx.createOscillator();o.frequency.value=4300+Math.random()*300;const g=this.ctx.createGain();const s=tt+k*0.06;g.gain.setValueAtTime(0.0001,s);g.gain.exponentialRampToValueAtTime(0.012,s+0.01);g.gain.exponentialRampToValueAtTime(0.0001,s+0.045);o.connect(g);g.connect(this.out);o.start(s);o.stop(s+0.06);}},900);}};
-AU.reset=function(){if(!this.ctx)return;const t=this.ctx.currentTime;if(this.crick){clearInterval(this.crick);this.crick=null;}this.windG.gain.setTargetAtTime(0,t,0.4);};
+AU.reset=function(){if(!this.ctx)return;const t=this.ctx.currentTime;this.flood(false);this.muffle(false);if(this.crick){clearInterval(this.crick);this.crick=null;}this.windG.gain.setTargetAtTime(0,t,0.4);};
 document.addEventListener('visibilitychange',()=>{if(!AU.ctx)return;if(document.hidden)AU.ctx.suspend();else AU.ctx.resume();});
 
 /* ================= Game state ================= */
-const G={mode:'loading',paused:true,floor:0,seq:[],anom:null,scene:corridor,px:0,pz:12.6,yaw:0,pitch:0,timeScale:1,attempts:1,stepAcc:0,stepSide:1,bobPh:0,moving:0,turn:null,climb:null,slide:null,zone:null,seen:new Set(),noteSeen:false,T:0};
-function newRun(){const ids=shuffle([...Array(16).keys()]);const pick=[];let kid=false;for(const id of ids){if(id>=10&&id<=13){if(kid)continue;kid=true;}pick.push(id);if(pick.length===4)break;}G.seq=shuffle([...pick,null,null,null]);}
+const G={q:{a:1,b:1,op:'+',ans:2},flood:{on:false,started:false,h:0,drownT:0},mode:'loading',paused:true,floor:0,seq:[],anom:null,scene:corridor,px:0,pz:12.6,yaw:0,pitch:0,timeScale:1,attempts:1,stepAcc:0,stepSide:1,bobPh:0,moving:0,turn:null,climb:null,slide:null,zone:null,seen:new Set(),noteSeen:false,T:0};
+function newRun(){const ids=shuffle([...Array(19).keys()]);const pick=[];let kid=false;for(const id of ids){if(id>=10&&id<=13){if(kid)continue;kid=true;}pick.push(id);if(pick.length===4)break;}G.seq=shuffle([...pick,null,null,null]);}
+function genQ(){const r=Math.random;if(r()<0.5){const a=1+Math.floor(r()*9),b=1+Math.floor(r()*9);return{a,b,op:'+',ans:a+b};}const a=2+Math.floor(r()*9),b=1+Math.floor(r()*a);return{a,b,op:'−',ans:a-b};}
+function paintQuestion(q){const g=MIRROR.c.getContext('2d'),w=600,h=380;paintMirror(g,w,h);
+  g.fillStyle='rgba(255,255,255,.18)';g.fillRect(0,0,w,h);g.fillStyle='#1d3a8a';g.font='700 34px '+FH;g.textAlign='center';g.textBaseline='middle';g.fillText('Kod pintu tangga:',w/2,44);
+  g.fillStyle='#d6336c';g.font='700 120px '+FH;g.fillText(q.a+' '+q.op+' '+q.b+' = ?',w/2,150);
+  const dot=(x,y,c,x2)=>{g.fillStyle=c;ell(g,x,y,11,11);g.fill();if(x2){g.strokeStyle='#212529';g.lineWidth=4;g.beginPath();g.moveTo(x-13,y-13);g.lineTo(x+13,y+13);g.moveTo(x+13,y-13);g.lineTo(x-13,y+13);g.stroke();}};
+  const sp=26;let n=q.op==='+'?q.a+q.b:q.a;const total=n*sp+(q.op==='+'?30:0);let x=w/2-total/2+sp/2;
+  if(q.op==='+'){for(let i=0;i<q.a;i++){dot(x,290,'#e03131');x+=sp;}g.fillStyle='#1d3a8a';g.font='700 40px '+FD;g.fillText('+',x+2,288);x+=30;for(let i=0;i<q.b;i++){dot(x,290,'#1c7ed6');x+=sp;}}
+  else{for(let i=0;i<q.a;i++){dot(x,290,'#f08c00',i>=q.a-q.b);x+=sp;}}
+  MIRROR.t.needsUpdate=true;}
+function genEqs(){const qs=[];while(qs.length<3){const q=genQ();if(!qs.some(o=>o.a===q.a&&o.b===q.b&&o.op===q.op))qs.push(q);}const ci=Math.floor(Math.random()*3);
+  return qs.map((q,i)=>{let v=q.ans;if(i!==ci){const d=[1,2,-1,-2].filter(x=>q.ans+x>=0);v=q.ans+d[Math.floor(Math.random()*d.length)];}return{text:q.a+' '+q.op+' '+q.b+' = '+v,ok:i===ci};});}
 function floorTitle(n){return n===0?'TINGKAT 0 · ARAS BAWAH':n===8?'TINGKAT 8 · PELANTAR TERTINGGI':'TINGKAT '+n;}
 
 function enterFloor(n){
@@ -1047,11 +1177,12 @@ function enterFloor(n){
   PROPS.forEach((p,i)=>p.set(G.anom===i));
   STUD.reset(G.anom!==null&&G.anom>=10&&G.anom<=13?G.anom:null);G.gustT=8+Math.random()*12;
   entrance.visible=n===0;stairB.g.visible=n!==0;
-  stairF.setLabel(null);stairB.setLabel(null);
+  stairF.setLabel(null);stairB.setLabel(null);stairF.door.set(0);stairB.door.set(0);
+  G.q=genQ();paintQuestion(G.q);AU.muffle(false);$('under').style.opacity=0;
   G.px=0;G.pz=12.6;G.yaw=0;G.pitch=0;G.turn=null;G.climb=null;G.mode='walk';
   AU.setFloor(n);updateHUD();
 }
-function enterRoof(){G.floor=8;G.scene=roof;G.px=-3.2;G.pz=0.6;G.yaw=-PI/2;G.pitch=-0.06;G.turn=null;G.climb=null;G.mode='roof';AU.setFloor(8);updateHUD();}
+function enterRoof(){const eqs=genEqs();SLIDES.forEach((sl,i)=>{sl.ok=eqs[i].ok;sl.setEq(eqs[i].text);});AU.flood(false);AU.muffle(false);$('under').style.opacity=0;G.floor=8;G.scene=roof;G.px=-3.2;G.pz=0.6;G.yaw=-PI/2;G.pitch=-0.06;G.turn=null;G.climb=null;G.mode='roof';AU.setFloor(8);updateHUD();}
 
 /* ================= HUD ================= */
 const hud=$('hud'),actBtn=$('actBtn'),hintEl=$('hint'),nearEl=$('near'),toastEl=$('toast');
@@ -1061,10 +1192,9 @@ function toast(html,ms){toastEl.innerHTML=html;toastEl.classList.add('show');cle
 function updateHUD(){
   $('floorName').textContent=floorTitle(G.floor);
   [...dotsEl.children].forEach((d,i)=>{const f=i+1;d.className='dot'+(f<G.floor?' on':'')+(f===G.floor?' here':'')+(f===8&&G.floor<8?' goal':'');});
-  $('check').hidden=G.floor!==0;
-  $('rule').hidden=G.floor===8||G.mode==='slide'||G.mode==='land'||G.mode==='end';
+  $('rule').hidden=G.floor===8||G.mode==='slide'||G.mode==='land'||G.mode==='end'||G.mode==='outside';
+  if(G.mode==='outside'||G.mode==='end')$('floorName').textContent='LUAR SEKOLAH';
 }
-function markSeen(i){if(G.seen.has(i))return;G.seen.add(i);const li=document.querySelector('#check li[data-i="'+i+'"]');if(li)li.classList.add('seen');$('checkCount').textContent=G.seen.size+'/13';}
 function setAction(label){if(label){actBtn.textContent=label;actBtn.hidden=false;}else actBtn.hidden=true;}
 
 /* ================= Input ================= */
@@ -1072,8 +1202,8 @@ const keys={};
 const isTouch=window.matchMedia&&window.matchMedia('(pointer:coarse)').matches;
 const KEYHINT=isTouch?'':' · tekan E';
 if(isTouch)document.body.classList.add('touch');
-if(isTouch||window.innerWidth<700)$('check').open=false;
 window.addEventListener('keydown',e=>{
+  if(!$('pad').hidden){if(/^Digit\d$|^Numpad\d$/.test(e.code))padKey(e.code.slice(-1));else if(e.code==='Backspace')padKey('del');else if(e.code==='Enter'||e.code==='NumpadEnter')padKey('ok');else if(e.code==='Escape'){hide('pad');}e.preventDefault();return;}
   if(e.target&&e.target.tagName==='INPUT'&&e.code!=='KeyE')return;
   keys[e.code]=true;
   if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();
@@ -1115,22 +1245,37 @@ document.addEventListener('pointerlockchange',updateMouseHint);
 function edgeTurn(dt){if(isTouch||mouse.x===null||document.pointerLockElement===stage||G.paused||!canLook())return;const ex=mouse.x/window.innerWidth,ey=mouse.y/window.innerHeight;if(ey<0.12||ey>0.88)return;if(ex<0.06)G.yaw+=2.0*dt*(1-ex/0.06);else if(ex>0.94)G.yaw-=2.0*dt*((ex-0.94)/0.06);}
 function endPtr(e){if(e.pointerId===ptr.joy){ptr.joy=null;ptr.jx=0;ptr.jy=0;joyEl.classList.remove('on');document.body.classList.remove('joying');}if(e.pointerId===ptr.look)ptr.look=null;}
 stage.addEventListener('pointerup',endPtr);stage.addEventListener('pointercancel',endPtr);
-function canLook(){return !G.paused&&(G.mode==='walk'||G.mode==='roof'||G.mode==='end');}
-function turn180(){if(G.paused||!(G.mode==='walk'||G.mode==='roof'))return;G.turn={from:G.yaw,to:G.yaw+PI,t:0};}
+function canLook(){return !G.paused&&(G.mode==='walk'||G.mode==='roof'||G.mode==='end'||G.mode==='outside');}
+function turn180(){if(G.paused||!(G.mode==='walk'||G.mode==='roof'||G.mode==='outside'))return;G.turn={from:G.yaw,to:G.yaw+PI,t:0};}
 $('turnBtn').addEventListener('click',()=>{turn180();});
 actBtn.addEventListener('click',()=>{doAction();});
 function doAction(){
-  if(G.mode==='walk'&&G.zone)startClimb(G.zone);
-  else if(G.mode==='roof'&&G.nearSlide)startSlide();
+  if(G.mode==='walk'&&G.zone)openPad(G.zone);
+  else if(G.mode==='roof'&&G.nearSlide!==null)startSlide(G.nearSlide);
+  else if(G.mode==='outside'&&G.nearDoor)reenterSchool();
 }
+let padSide=null,padVal='',padBusy=false;
+function renderPad(){$('padDisp').textContent=padVal||'–';}
+function openPad(side){padSide=side;padVal='';padBusy=false;renderPad();$('padMsg').textContent='';$('padMsg').className='';show('pad');}
+function padKey(k){if(padBusy)return;if(k==='del')padVal=padVal.slice(0,-1);else if(k==='ok'){checkPad();return;}else if(padVal.length<2)padVal+=k;AU.beep();renderPad();}
+function checkPad(){if(padVal==='')return;const m=$('padMsg');
+  if(Number(padVal)===G.q.ans){padBusy=true;m.textContent='Betul! Pintu dibuka.';m.className='good';AU.good();setTimeout(()=>{hide('pad');startClimb(padSide);},500/G.timeScale);}
+  else{m.textContent='Belum betul. Cuba lagi!';m.className='bad';AU.bad();const c=$('padCard');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');padVal='';renderPad();}}
+document.querySelectorAll('#pad .key').forEach(b=>b.addEventListener('click',()=>padKey(b.dataset.k)));
+$('padCancel').addEventListener('click',()=>{AU.click();hide('pad');lockMouse();});
 
 /* ================= Movement & collision ================= */
 function collide(x,z,cols){for(const c of cols){const cx=clamp(x,c.x0,c.x1),cz=clamp(z,c.z0,c.z1);const dx=x-cx,dz=z-cz,d=Math.hypot(dx,dz);if(d<PR){if(d>1e-5){x=cx+dx/d*PR;z=cz+dz/d*PR;}else{const o=[x-c.x0,c.x1-x,z-c.z0,c.z1-z];const m=Math.min(...o);if(m===o[0])x=c.x0-PR;else if(m===o[1])x=c.x1+PR;else if(m===o[2])z=c.z0-PR;else z=c.z1+PR;}}}return [x,z];}
 const RA={x0:-W+PR,x1:W-PR,z0:-13+PR,z1:14.45},RB={x0:-W+PR,x1:17.6,z0:-13+PR,z1:-9-PR};
 const inR=(r,x,z)=>x>=r.x0&&x<=r.x1&&z>=r.z0&&z<=r.z1;
-const inL=(x,z)=>inR(RA,x,z)||inR(RB,x,z);
-function constrainL(ox,oz,nx,nz){if(inL(nx,nz))return[nx,nz];if(inL(nx,oz))return[nx,oz];if(inL(ox,nz))return[ox,nz];const r=inR(RB,ox,oz)?RB:RA;return[clamp(nx,r.x0,r.x1),clamp(nz,r.z0,r.z1)];}
-const roofCols=[{x0:-6.8,x1:-4.1,z0:1.1,z1:4.1},{x0:4.6,x1:7.2,z0:-3.6,z1:-1.6}];
+const RT={x0:-5+PR,x1:-2-PR,z0:-4.5+PR,z1:-1.5-PR},RD={x0:-2.45,x1:-1.55,z0:-3.5+PR,z1:-2.5-PR};
+const AREAS=[RA,RB,RT,RD];
+const inL=(x,z)=>AREAS.some(r=>inR(r,x,z));
+function constrainL(ox,oz,nx,nz){if(inL(nx,nz))return[nx,nz];if(inL(nx,oz))return[nx,oz];if(inL(ox,nz))return[ox,nz];const r=AREAS.find(r=>inR(r,ox,oz))||RA;return[clamp(nx,r.x0,r.x1),clamp(nz,r.z0,r.z1)];}
+const OUTA=[{x0:18.4,x1:60,z0:-35,z1:35},{x0:16.6,x1:19.8,z0:13.4,z1:16.6},{x0:-12,x1:17.6,z0:5.4,z1:27}];
+const inO=(x,z)=>OUTA.some(r=>inR(r,x,z));
+function constrainO(ox,oz,nx,nz){if(inO(nx,nz))return[nx,nz];if(inO(nx,oz))return[nx,oz];if(inO(ox,nz))return[ox,nz];return[ox,oz];}
+const roofCols=[{x0:-6.8,x1:-4.1,z0:1.1,z1:4.1},{x0:4.6,x1:7.2,z0:-4.45,z1:4.45}];
 function movePlayer(dt){
   let f=0,s=0;
   if(keys.KeyW||keys.ArrowUp)f+=1;if(keys.KeyS||keys.ArrowDown)f-=1;if(keys.KeyD)s+=1;if(keys.KeyA)s-=1;
@@ -1138,15 +1283,17 @@ function movePlayer(dt){
   f-=ptr.jy;s+=ptr.jx;
   const mag=Math.hypot(f,s);if(mag>1){f/=mag;s/=mag;}
   const run=keys.ShiftLeft||keys.ShiftRight||(ptr.joy!==null&&Math.hypot(ptr.jx,ptr.jy)>0.95);
-  const sp=(run?5.0:3.0)*Math.min(1,mag);
+  const wet=G.scene===corridor&&G.flood.on?clamp(G.flood.h/1.2,0,1):0;
+  const sp=(run?5.0:3.0)*Math.min(1,mag)*(1-0.45*wet);
   if(G.turn){G.turn.t+=dt/0.45;const k=smooth(Math.min(1,G.turn.t));G.yaw=lerp(G.turn.from,G.turn.to,k);if(G.turn.t>=1)G.turn=null;}
   const fx=-Math.sin(G.yaw),fz=-Math.cos(G.yaw),rx=Math.cos(G.yaw),rz=-Math.sin(G.yaw);
   let nx=G.px+(fx*f+rx*s)*sp*dt,nz=G.pz+(fz*f+rz*s)*sp*dt;
   if(G.mode==='walk'){[nx,nz]=constrainL(G.px,G.pz,nx,nz);const c=collide(nx,nz,colliders);[nx,nz]=inL(c[0],c[1])?c:constrainL(G.px,G.pz,c[0],c[1]);const q=STUD.push(nx,nz);if(inL(q[0],q[1])){nx=q[0];nz=q[1];}}
+  else if(G.mode==='outside'){[nx,nz]=constrainO(G.px,G.pz,nx,nz);const c=collide(nx,nz,OUTCOLS);if(inO(c[0],c[1])){nx=c[0];nz=c[1];}}
   else{nx=clamp(nx,-6.75,6.75);nz=clamp(nz,-4.75,4.75);[nx,nz]=collide(nx,nz,roofCols);}
   const moved=Math.hypot(nx-G.px,nz-G.pz);G.px=nx;G.pz=nz;
   G.moving=lerp(G.moving,moved>0.0005?1:0,0.2);
-  if(moved>0){G.bobPh+=moved*(run?5.2:6.2);G.stepAcc+=moved;const stride=run?1.0:0.72;if(G.stepAcc>stride){G.stepAcc=0;G.stepSide*=-1;AU.step(run?0.95:0.65,G.stepSide*0.25,'floor');}}
+  if(moved>0){G.bobPh+=moved*(run?5.2:6.2);G.stepAcc+=moved;const stride=run?1.0:0.72;if(G.stepAcc>stride){G.stepAcc=0;G.stepSide*=-1;if(wet>0.05)AU.splash(run?1:0.7,G.stepSide*0.25);else if(G.mode==='outside')AU.step(run?0.6:0.4,G.stepSide*0.25,'floor',0.6);else AU.step(run?0.95:0.65,G.stepSide*0.25,'floor');}}
 }
 function setCam(x,y,z,yaw,pitch){camera.position.set(x,y,z);camera.rotation.set(pitch,yaw,0);}
 
@@ -1167,11 +1314,11 @@ function startClimb(side){
     {x:-0.7,z:-21.3,y:1.6+EYE,yaw:PI,pitch:0.08,d:0.6,st:true},
     {x:-1.05,z:-19.95,y:1.6+EYE,yaw:PI,pitch:0.14,d:0.5,st:true},
     {x:-1.05,z:-17.7,y:1.6+0.72+EYE,yaw:PI,pitch:0.22,d:1.3,st:true}];
-  G.climb={side,keys:keysC,i:1,t:0,hold:0,next,cued:false,stepT:0};
+  G.climb={side,keys:keysC,i:1,t:0,hold:0,next,cued:false,stepT:0,total:0,door:st.door};AU.doorSlide();
   G.mode='climb';setAction(null);hintEl.textContent='';nearEl.hidden=true;
 }
 function updateClimb(dt){
-  const c=G.climb;let p;
+  const c=G.climb;let p;c.total+=dt;c.door.set(smooth(Math.min(1,c.total/0.7)));
   if(c.i<c.keys.length){
     const a=c.keys[c.i-1],b=c.keys[c.i];c.t+=dt;const f=Math.min(1,c.t/b.d);const e=b.st?f:smooth(f);
     p={x:lerp(a.x,b.x,e),z:lerp(a.z,b.z,e),y:lerp(a.y,b.y,e),yaw:lerp(a.yaw,b.yaw,smooth(f)),pitch:lerp(a.pitch,b.pitch,smooth(f))};
@@ -1185,9 +1332,9 @@ function updateClimb(dt){
     if(c.hold>1.7&&!c.fading){c.fading=true;fadeTo(1,500).then(()=>{
       const nx=c.next;
       if(nx===0){G.attempts++;newRun();}
-      enterFloor(nx);
+      enterFloor(nx);if(nx===8)G.mode='roof';
       if(nx===0)toast('Alamak! Kembali ke Tingkat 0<small>Koridor ini sentiasa normal. Periksa semula apa-apa yang kau terlupa.</small>',4200);
-      else if(nx===8)toast('Tingkat 8!<small>Gelongsor tiub sedang menunggu di tepi bumbung.</small>',4000);
+      else if(nx===8)toast('Tingkat 8!<small>Ada tiga gelongsor. Pilih yang soalan matematiknya betul!</small>',4500);
       else toast('Tingkat '+nx+'<small>Perhatikan koridor baik-baik.</small>',2200);
       fadeTo(0,600);});}
   }
@@ -1197,46 +1344,56 @@ function updateClimb(dt){
 function fadeTo(v,ms){const f=$('fade');f.style.transitionDuration=(ms/1000/G.timeScale)+'s';f.style.opacity=v;return new Promise(r=>setTimeout(r,ms/G.timeScale+30));}
 
 /* ================= Slide ================= */
-function startSlide(){if(G.mode!=='roof')return;G.mode='slide';G.slide={phase:0,t:0,from:{x:G.px,z:G.pz,yaw:G.yaw,pitch:G.pitch}};setAction(null);hintEl.textContent='';nearEl.hidden=true;AU.slideStart();updateHUD();$('turnBtn').hidden=true;}
+function startSlide(idx){if(G.mode!=='roof')return;G.mode='slide';G.slide={idx,ok:SLIDES[idx].ok,curve:SLIDES[idx].curve,zs:SLIDES[idx].zs,phase:0,t:0,from:{x:G.px,z:G.pz,yaw:G.yaw,pitch:G.pitch}};setAction(null);hintEl.textContent='';nearEl.hidden=true;AU.slideStart();updateHUD();$('turnBtn').hidden=true;}
 const RIDE=7.2;
 function rideU(s){return 0.5*s*s*(3-2*s)+0.5*s*s;}
 function updateSlide(dt){
-  const S=G.slide;S.t+=dt;
+  const S=G.slide;S.t+=dt;const slideCurve=S.curve;
   const off=new THREE.Vector3(0,-0.28,0);
   if(S.phase===0){const f=smooth(Math.min(1,S.t/1.0));const p0=slideCurve.getPointAt(0).add(off);p0.x-=0.5;
     const yaw=lerp(S.from.yaw,wrapAngle(-PI/2-S.from.yaw)+S.from.yaw,f);setCam(lerp(S.from.x,p0.x,f),lerp(EYE,p0.y,f),lerp(S.from.z,p0.z,f),yaw,lerp(S.from.pitch,-0.08,f));
     if(S.t>=1.0){S.phase=1;S.t=0;}}
   else if(S.phase===1){const s=Math.min(1,S.t/RIDE);const u=rideU(s);const p=slideCurve.getPointAt(u).add(off);const q=slideCurve.getPointAt(Math.min(1,u+0.012)).add(off);if(u>=0.999){q.copy(p).x+=1;}camera.position.copy(p);camera.lookAt(q);tubeLight.position.copy(p);tubeLight.intensity=0.9;
     const sp=(3*s-3*s*s)+s;AU.wind(0.25+0.55*sp,350+900*sp);
-    if(s>=1){S.phase=2;S.t=0;S.p=p.clone();tubeLight.intensity=0;AU.land();}}
-  else if(S.phase===2){const e1=smooth(Math.min(1,S.t/1.3));const e2=smooth(clamp((S.t-1.1)/1.8,0,1));
-    const x=lerp(S.p.x,29.6,e1),y=lerp(S.p.y,-25.6+EYE,e1),z=-2.6+0.5*e1;const yaw=lerp(-PI/2,PI/2,e2);const pitch=lerp(-0.05,0.22,e2);
+    if(!S.ok&&p.x>21.5&&!S.lost){S.lost=true;S.phase=3;tubeLight.intensity=0;fadeTo(1,450).then(()=>{AU.reset();G.attempts++;newRun();$('turnBtn').hidden=false;enterFloor(0);toast('Alamak! Gelongsor itu salah<small>Jawapan matematiknya tidak betul. Kau kembali ke Tingkat 0.</small>',4500);fadeTo(0,600);});}
+    if(s>=1&&S.ok){S.phase=2;S.t=0;S.p=p.clone();tubeLight.intensity=0;AU.land();}}
+  else if(S.phase===2){const e1=smooth(Math.min(1,S.t/2.0));const e2=smooth(clamp((S.t-1.6)/1.8,0,1));
+    const x=lerp(S.p.x,33,e1),y=lerp(S.p.y,-25.6+EYE,e1),z=S.zs+1.7*e1;const yaw=lerp(-PI/2,PI/2,e2);const pitch=lerp(-0.05,0.32,e2);
     setCam(x,y,z,yaw,pitch);G.px=x;G.pz=z;G.yaw=yaw;G.pitch=pitch;G.endY=y;
-    if(S.t>3.3){G.mode='end';updateHUD();setTimeout(()=>{$('winText').textContent=G.attempts===1?'Kau melepasi tujuh tingkat misteri pada cubaan pertama dan menggelongsor ke luar pagar sekolah!':'Kau melepasi tujuh tingkat misteri selepas '+G.attempts+' cubaan dan menggelongsor ke luar pagar sekolah.';$('win').hidden=false;$('againBtn').focus();},600/G.timeScale);}}
+    if(S.t>3.8){G.mode='end';updateHUD();setTimeout(()=>{$('winText').textContent=G.attempts===1?'Kau melepasi tujuh tingkat misteri pada cubaan pertama dan menggelongsor ke luar pagar sekolah!':'Kau melepasi tujuh tingkat misteri selepas '+G.attempts+' cubaan dan menggelongsor ke luar pagar sekolah.';$('win').hidden=false;G.paused=true;unlockMouse();$('roamBtn').focus();},600/G.timeScale);}}
 }
 
+function drown(){if(G.mode!=='walk')return;G.mode='drown';setAction(null);fadeTo(1,700).then(()=>{AU.flood(false);AU.muffle(false);G.attempts++;newRun();enterFloor(0);toast('Kau lemas dalam banjir!<small>Kau kembali ke Tingkat 0. Lain kali, cepat patah balik.</small>',4500);fadeTo(0,700);});}
+function startRoam(){hide('win');G.mode='outside';$('turnBtn').hidden=false;updateHUD();lockMouse();toast('Bebas di luar sekolah!<small>Jalan-jalan. Untuk main semula, masuk melalui pintu hadapan sekolah.</small>',4500);}
+function reenterSchool(){fadeTo(1,500).then(()=>{AU.reset();G.attempts=1;newRun();enterFloor(0);updateHUD();fadeTo(0,600);toast('TINGKAT 0 · ARAS BAWAH<small>Selamat datang semula. Ingat rupa koridor ini.</small>',3500);});}
+
 /* ================= Main update ================= */
-function objAnchor(i){return i<10?PROPS[i].anchor:i===10?STUD.anchor():i===11?PROPS[14].anchor:PROPS[15].anchor;}
-function nearestProp(){let best=-1,bs=1e9;const fx=-Math.sin(G.yaw),fz=-Math.cos(G.yaw);for(let i=0;i<13;i++){const a=objAnchor(i);const dx=a[0]-G.px,dz=a[1]-G.pz;const d=Math.hypot(dx,dz);const lim=i===10?3.4:2.4;if(d<lim&&(dx*fx+dz*fz)/Math.max(d,0.01)>0.5&&d/lim<bs){bs=d/lim;best=i;}}return best;}
 function update(dt){
   G.T+=dt;const t=G.T;
   if(G.scene===corridor){PROPS.forEach((p,i)=>{if(p.update)p.update(t,G.anom===i);});STUD.update(dt,t);if(AU.ctx&&(G.mode==='walk'||G.mode==='climb')){G.gustT-=dt;if(G.gustT<=0){G.gustT=18+Math.random()*20;AU.gust();}}fans.forEach(f=>f.rotation.y+=dt*2.2);
     if(clockHands){const d=new Date();const s=d.getSeconds()+d.getMilliseconds()/1000,m=d.getMinutes()+s/60,h=(d.getHours()%12)+m/60;clockHands.sh.rotation.z=-s/60*PI*2;clockHands.mh.rotation.z=-m/60*PI*2;clockHands.hh.rotation.z=-h/12*PI*2;}}
-  if(G.mode==='walk'||G.mode==='roof'){
+  if(G.scene===corridor&&G.flood.on&&G.mode==='walk'&&!G.paused){const F=G.flood;
+    if(!F.started&&(G.pz<4||G.px>2||G.px<-2)){F.started=true;WATER.visible=true;AU.flood(true);toast('Air naik!<small>Cepat lari sebelum banjir menenggelamkan kau!</small>',3000);}
+    if(F.started){F.h=Math.min(3,F.h+0.07*dt);if(F.h>EYE+0.02){F.drownT+=dt;if(F.drownT>1.2)drown();}}}
+  if(G.mode==='walk'||G.mode==='roof'||G.mode==='outside'){
     if(!G.paused){edgeTurn(dt);movePlayer(dt);}
     const bob=Math.sin(G.bobPh)*0.025*G.moving;
-    setCam(G.px,EYE+bob,G.pz,G.yaw,G.pitch);
+    setCam(G.px,(G.mode==='outside'?-25.6:0)+EYE+bob,G.pz,G.yaw,G.pitch);
+    const under=G.scene===corridor&&G.flood.on&&G.flood.started&&camera.position.y<G.flood.h;$('under').style.opacity=under?1:0;AU.muffle(under);
     if(G.mode==='walk'){
       G.zone=null;
       if(G.px>16.4&&G.pz<-9){G.zone='front';hintEl.textContent='Tangga depan'+KEYHINT;}
       else if(G.pz>13.4){if(G.floor!==0){G.zone='back';hintEl.textContent='Tangga belakang'+KEYHINT;}else hintEl.textContent='Pintu utama berkunci. Jalan keluar ada di Tingkat 8.';}
       else hintEl.textContent='';
       setAction(G.zone&&!G.paused?'Naik tangga':null);
-      const np=nearestProp();if(np>=0){nearEl.textContent=OBJ_NAMES[np];nearEl.hidden=false;if(G.floor===0)markSeen(np);}else nearEl.hidden=true;
+    }else if(G.mode==='roof'){
+      G.nearSlide=null;SLIDES.forEach((sl,i)=>{if(Math.hypot(G.px-4.3,G.pz-sl.zm)<1.3)G.nearSlide=i;});
+      setAction(G.nearSlide!==null&&!G.paused?'Gelongsor!':null);
+      hintEl.textContent=G.nearSlide!==null?'Gelongsor ini: '+SLIDES[G.nearSlide].eqText+KEYHINT:'Baca soalan di atas setiap gelongsor. Pilih yang jawapannya betul.';
     }else{
-      const d=Math.hypot(G.px-4.3,G.pz+2.6);G.nearSlide=d<1.5;
-      setAction(G.nearSlide&&!G.paused?'Gelongsor!':null);nearEl.hidden=true;
-      hintEl.textContent=G.nearSlide?'Duduk dalam tiub dan gelongsor ke luar pagar!'+KEYHINT:'Pergi ke gelongsor tiub berwarna oren.';
+      G.nearDoor=Math.hypot(G.px,G.pz-6.0)<1.8;
+      setAction(G.nearDoor&&!G.paused?'Masuk sekolah':null);
+      hintEl.textContent=G.nearDoor?'Masuk semula ke sekolah dan main dari Tingkat 0'+KEYHINT:(G.px>18?'Masuk melalui pintu pagar untuk ke pintu hadapan sekolah.':'Pintu hadapan sekolah ada di depan bangunan.');
     }
   }else if(G.mode==='climb')updateClimb(dt);
   else if(G.mode==='slide')updateSlide(dt);
@@ -1247,12 +1404,13 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(0.05,(now-las
 
 /* ================= Overlays / flow ================= */
 function show(id){$(id).hidden=false;G.paused=true;unlockMouse();}
-function hide(id){$(id).hidden=true;G.paused=!$('title').hidden||!$('note').hidden||!$('help').hidden||!$('win').hidden;}
+function hide(id){$(id).hidden=true;G.paused=!$('title').hidden||!$('note').hidden||!$('help').hidden||!$('win').hidden||!$('pad').hidden;}
 $('startBtn').addEventListener('click',()=>{AU.unlock();AU.init();AU.unlock();AU.click();setTimeout(()=>{if(AU.ctx&&AU.ctx.state!=='running')toast('Bunyi belum hidup<small>Ketik skrin sekali lagi. Pada iPhone, pastikan suis senyap dimatikan dan volume dinaikkan.</small>',5000);else if(AU.muted)toast('Bunyi sedang disenyapkan<small>Tekan butang “Bunyi” di penjuru kanan atas.</small>',4500);},1500);hide('title');hud.hidden=false;enterFloor(0);show('note');$('noteBtn').focus();});
-$('noteBtn').addEventListener('click',()=>{AU.click();hide('note');lockMouse();toast('TINGKAT 0 · ARAS BAWAH<small>Jalan perlahan-lahan dan ingat setiap objek.</small>',3200);});
+$('noteBtn').addEventListener('click',()=>{AU.click();hide('note');lockMouse();toast('TINGKAT 0 · ARAS BAWAH<small>Ingat rupa koridor ini, dan cari soalan di cermin tandas.</small>',3600);});
 $('helpBtn').addEventListener('click',()=>{AU.click();show('help');$('helpClose').focus();});
 $('helpClose').addEventListener('click',()=>{AU.click();hide('help');lockMouse();});
-$('againBtn').addEventListener('click',()=>{AU.click();hide('win');AU.reset();G.attempts=1;G.seen.clear();document.querySelectorAll('#check li').forEach(l=>l.classList.remove('seen'));$('checkCount').textContent='0/13';newRun();$('turnBtn').hidden=false;enterFloor(0);updateHUD();show('note');});
+$('roamBtn').addEventListener('click',()=>{AU.click();startRoam();});
+$('againBtn').addEventListener('click',()=>{AU.click();hide('win');AU.reset();G.attempts=1;newRun();$('turnBtn').hidden=false;enterFloor(0);updateHUD();show('note');});
 const volEl=$('vol'),muteBtn=$('muteBtn');
 AU.vol=Number(lsGet('t8vol','70'))/100;AU.muted=lsGet('t8mute','0')==='1';volEl.value=Math.round(AU.vol*100);muteBtn.textContent=AU.muted?'Bunyi':'Senyap';
 volEl.addEventListener('input',()=>{AU.setVolume(volEl.value/100);lsSet('t8vol',volEl.value);if(AU.muted&&volEl.value>0){AU.setMuted(false);muteBtn.textContent='Senyap';lsSet('t8mute','0');}});
@@ -1269,6 +1427,6 @@ async function boot(){
 boot();
 
 /* Test hooks (used for automated checks) */
-window.__T8={G,get PROPS(){return PROPS;},corridor,get STUD(){return STUD;},enterFloor,startClimb,startSlide,newRun,setTimeScale:v=>{G.timeScale=v;},teleport:(x,z,yaw)=>{G.px=x;G.pz=z;if(yaw!==undefined)G.yaw=yaw;}};
+window.__T8={G,get SLIDES(){return SLIDES;},startRoam,openPad,get PROPS(){return PROPS;},corridor,get STUD(){return STUD;},enterFloor,startClimb,startSlide,newRun,setTimeScale:v=>{G.timeScale=v;},teleport:(x,z,yaw)=>{G.px=x;G.pz=z;if(yaw!==undefined)G.yaw=yaw;}};
 })();
 </script>
